@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sardorbek & Elinura — Nikoh to‘yi taklifnomasi</title>
+<meta name="description" content="Sardorbek va Elinuraning nikoh to‘yiga taklifnoma. 3-yanvar 2027, soat 12:00, “Dunyo” to‘yxonasi, Qiziriq tumani.">
+<meta property="og:title" content="Sardorbek & Elinura — To‘yga taklifnoma">
+<meta property="og:description" content="3-yanvar 2027, soat 12:00 · “Dunyo” to‘yxonasi, Qiziriq tumani, Surxondaryo">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#062a24">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --em:#062a24; --em2:#0b3d34; --em3:#12564a;
+  --gold:#d4af61; --gold2:#f3dc9c; --gold3:#9c7a35;
+  --ivory:#fbf5e8; --ink:#2d241a; --muted:#8f8064; --rose:#c9776d;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--em);scroll-behavior:smooth}
+body{font-family:Montserrat,system-ui,sans-serif;color:var(--ivory);overflow-x:hidden;min-height:100vh}
+body.locked{overflow:hidden;height:100vh}
+#fx{position:fixed;inset:0;z-index:0;pointer-events:none}
+.pattern{position:fixed;inset:0;z-index:0;opacity:.07;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23f3dc9c' stroke-width='1'%3E%3Cpath d='M40 4 L52 28 L76 40 L52 52 L40 76 L28 52 L4 40 L28 28Z'/%3E%3Ccircle cx='40' cy='40' r='9'/%3E%3Cpath d='M40 31 Q46 40 40 49 Q34 40 40 31Z'/%3E%3Cpath d='M31 40 Q40 34 49 40 Q40 46 31 40Z'/%3E%3C/g%3E%3C/svg%3E")}
+.glow{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(60vmax 60vmax at 15% 10%,rgba(18,86,74,.75),transparent 60%),
+             radial-gradient(50vmax 50vmax at 90% 90%,rgba(156,122,53,.25),transparent 60%),
+             radial-gradient(40vmax 40vmax at 85% 15%,rgba(201,119,109,.12),transparent 60%)}
+main{position:relative;z-index:2}
+
+/* ================== KONVERT ================== */
+#cover{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;
+  background:radial-gradient(ellipse at center,#0d4a3f 0%,#031b17 80%);transition:opacity 1.2s ease .2s,visibility 1.4s}
+#cover.gone{opacity:0;visibility:hidden}
+.cover-top{text-align:center}
+.tiny{font-size:10px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold)}
+.cover-top .to{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px;color:#e9dcc0;margin-top:10px}
+.env{position:relative;width:min(360px,84vw);aspect-ratio:1.45;perspective:1200px;filter:drop-shadow(0 30px 50px rgba(0,0,0,.55))}
+.env-back{position:absolute;inset:0;border-radius:10px;background:linear-gradient(160deg,#efe3c8,#d9c8a3)}
+.letter{position:absolute;left:6%;right:6%;top:8%;height:84%;border-radius:6px;background:var(--ivory);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--ink);text-align:center;
+  transition:transform 1.3s cubic-bezier(.2,.8,.2,1) .55s;z-index:1}
+.letter .l-names{font-family:"Great Vibes",cursive;font-size:clamp(30px,9vw,42px);color:var(--gold3);line-height:1.05}
+.letter .l-date{font-size:10px;letter-spacing:.35em;color:var(--muted);margin-top:8px}
+.env-front{position:absolute;inset:0;z-index:2;border-radius:10px;overflow:hidden;pointer-events:none}
+.env-front::before,.env-front::after{content:"";position:absolute;bottom:0;width:60%;height:100%;background:linear-gradient(160deg,#e6d6b2,#cdb98f)}
+.env-front::before{left:0;clip-path:polygon(0 0,100% 55%,100% 100%,0 100%)}
+.env-front::after{right:0;clip-path:polygon(100% 0,0 55%,0 100%,100% 100%);background:linear-gradient(200deg,#e6d6b2,#c9b489)}
+.flap{position:absolute;left:0;right:0;top:0;height:62%;z-index:3;transform-origin:top;transition:transform .8s cubic-bezier(.4,0,.2,1),z-index 0s .4s;
+  background:linear-gradient(180deg,#d8c59c,#c4ae80);clip-path:polygon(0 0,100% 0,50% 100%);border-radius:10px 10px 0 0}
+.seal{position:absolute;left:50%;top:62%;transform:translate(-50%,-50%);z-index:4;width:78px;height:78px;border-radius:50%;border:none;cursor:pointer;
+  background:radial-gradient(circle at 35% 30%,#e0938a,#9b3f37 65%,#7b2e28);color:#fde8dc;font-family:"Great Vibes",cursive;font-size:30px;
+  box-shadow:inset 0 0 0 5px rgba(0,0,0,.08),inset 0 -6px 12px rgba(0,0,0,.25),0 8px 20px rgba(0,0,0,.4);transition:transform .5s,opacity .5s}
+.seal::before{content:"";position:absolute;inset:-14px;border-radius:50%;border:1px solid rgba(243,220,156,.5);animation:ring 2s ease-out infinite}
+@keyframes ring{from{transform:scale(.8);opacity:1}to{transform:scale(1.35);opacity:0}}
+.hint{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#a99c80;animation:blink 2s infinite}
+@keyframes blink{50%{opacity:.35}}
+#cover.open .seal{transform:translate(-50%,-50%) scale(0) rotate(90deg);opacity:0}
+#cover.open .flap{transform:rotateX(180deg);z-index:0}
+#cover.open .letter{transform:translateY(-62%)}
+#cover.open .hint{opacity:0}
+
+/* ================== UMUMIY ================== */
+section{position:relative;padding:90px 20px;display:flex;justify-content:center}
+.wrap{width:100%;max-width:580px;text-align:center}
+.reveal{opacity:0;transform:translateY(40px) scale(.98);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.15s}.d2{transition-delay:.3s}.d3{transition-delay:.45s}
+h2{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(28px,7vw,36px);color:var(--gold2);margin:12px 0 20px;line-height:1.15}
+.serif{font-family:"Cormorant Garamond",serif}
+.orn{display:block;margin:18px auto;width:190px;height:24px}
+.shimmer{background:linear-gradient(100deg,var(--gold3) 0%,var(--gold2) 25%,#fff7dc 35%,var(--gold2) 45%,var(--gold) 70%,var(--gold3) 100%);
+  background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{from{background-position:120% 0}to{background-position:-130% 0}}
+
+/* ================== HERO ================== */
+.hero{min-height:100svh;align-items:center;padding-top:40px}
+.arch{position:relative;margin:0 auto;width:min(380px,86vw);padding:70px 26px 46px;border-radius:200px 200px 22px 22px;
+  border:1px solid rgba(243,220,156,.45);background:linear-gradient(180deg,rgba(18,86,74,.45),rgba(6,42,36,.25));
+  box-shadow:inset 0 0 0 8px rgba(6,42,36,.6),inset 0 0 0 9px rgba(243,220,156,.25),0 40px 80px rgba(0,0,0,.35);backdrop-filter:blur(3px)}
+.rings{width:110px;height:70px;margin:0 auto 6px;display:block}
+.rings path,.rings circle{fill:none;stroke:var(--gold2);stroke-width:2;stroke-dasharray:300;stroke-dashoffset:300}
+.in .rings circle,.in .rings path{animation:draw 2.4s ease forwards .4s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.names{font-family:"Great Vibes",cursive;font-weight:400;font-size:clamp(54px,15vw,78px);line-height:1.15;padding:4px 0}
+.arch .tiny{margin-bottom:14px}
+.amp{display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:30px;color:var(--rose);margin:6px 0}
+.hero-date{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:22px;font-family:"Cormorant Garamond",serif;color:#efe3c6}
+.hero-date .mid{font-size:46px;font-weight:700;color:var(--gold2);line-height:1;padding:0 14px;border-left:1px solid rgba(243,220,156,.4);border-right:1px solid rgba(243,220,156,.4)}
+.hero-date .side{font-size:13px;letter-spacing:.3em;text-transform:uppercase}
+.scroll-ind{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);width:24px;height:38px;border:1px solid var(--gold);border-radius:14px}
+.scroll-ind::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--gold2);animation:wheel 1.8s infinite}
+@keyframes wheel{to{transform:translateY(14px);opacity:0}}
+
+/* ================== PERGAMENT KARTA ================== */
+.paper{position:relative;background:var(--ivory);color:var(--ink);border-radius:6px;padding:52px 30px;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.paper::before{content:"";position:absolute;inset:12px;border:1px solid rgba(156,122,53,.5);pointer-events:none}
+.paper::after{content:"";position:absolute;inset:17px;border:1px solid rgba(156,122,53,.25);pointer-events:none}
+.corner{position:absolute;width:46px;height:46px;color:var(--gold3)}
+.corner.tl{top:6px;left:6px}.corner.tr{top:6px;right:6px;transform:scaleX(-1)}
+.corner.bl{bottom:6px;left:6px;transform:scaleY(-1)}.corner.br{bottom:6px;right:6px;transform:scale(-1)}
+.paper h2{color:var(--gold3)}
+.paper .tiny{color:var(--gold3)}
+.paper p{font-family:"Cormorant Garamond",serif;font-size:19px;line-height:1.7}
+.paper p b{color:#7a5a1e}
+.sign{font-family:"Great Vibes",cursive;font-size:30px;color:var(--rose);margin-top:16px}
+
+/* ================== TIRNAB OCHISH ================== */
+.scratch{position:relative;width:min(320px,82vw);height:170px;margin:10px auto 0;border-radius:18px;overflow:hidden;
+  background:linear-gradient(135deg,var(--ivory),#efe2c4);color:var(--ink);box-shadow:0 20px 50px rgba(0,0,0,.4);touch-action:none}
+.scratch .under{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.scratch .big{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:46px;color:var(--gold3);letter-spacing:.04em}
+.scratch .sm{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.scratch canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;transition:opacity .8s}
+.scratch.done canvas{opacity:0;pointer-events:none}
+.scratch-hint{margin-top:14px;font-size:11px;letter-spacing:.2em;color:#b8ab8d}
+
+/* ================== KALENDAR ================== */
+.cal-card{margin-top:46px;padding:30px 22px;border-radius:22px;background:rgba(251,245,232,.05);border:1px solid rgba(243,220,156,.25)}
+.cal-title{font-family:"Cormorant Garamond",serif;font-size:28px;color:var(--gold2)}
+.cal-year{font-size:10px;letter-spacing:.4em;color:#b8ab8d;margin-bottom:18px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:330px;margin:0 auto}
+.cal div{font-size:13px;height:38px;display:flex;align-items:center;justify-content:center;color:#ddd2b8}
+.cal .dn{font-size:9px;letter-spacing:.12em;color:var(--gold);text-transform:uppercase}
+.cal .on{position:relative;color:#fff;font-weight:600}
+.cal .on svg{position:absolute;width:40px;height:40px;color:var(--rose);animation:beat 1.4s ease-in-out infinite;filter:drop-shadow(0 4px 10px rgba(201,119,109,.6))}
+.cal .on span{position:relative;z-index:1}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.15)}30%{transform:scale(1)}45%{transform:scale(1.1)}}
+
+/* ================== TAYMER ================== */
+.timer{display:flex;justify-content:center;gap:10px;margin-top:18px}
+.flip{width:72px;perspective:400px}
+.flip .face{position:relative;height:78px;border-radius:10px;background:linear-gradient(180deg,#0f4b40 50%,#0b3d34 50%);
+  display:flex;align-items:center;justify-content:center;font-family:"Cormorant Garamond",serif;font-weight:700;font-size:40px;color:var(--gold2);
+  box-shadow:0 12px 24px rgba(0,0,0,.35),inset 0 0 0 1px rgba(243,220,156,.2);overflow:hidden}
+.flip .face::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.45)}
+.flip .face.tick{animation:flipit .45s ease}
+@keyframes flipit{0%{transform:rotateX(0)}50%{transform:rotateX(-90deg)}100%{transform:rotateX(0)}}
+.flip small{display:block;margin-top:8px;font-size:9px;letter-spacing:.25em;color:#b8ab8d}
+
+/* ================== DASTUR ================== */
+.timeline{position:relative;margin:10px auto 0;max-width:380px;text-align:left}
+.timeline::before{content:"";position:absolute;left:23px;top:8px;bottom:8px;width:1px;background:linear-gradient(var(--gold),transparent)}
+.tl-item{position:relative;display:flex;gap:18px;align-items:flex-start;padding:12px 0}
+.tl-dot{flex:none;width:47px;height:47px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;background:var(--em2);border:1px solid var(--gold);box-shadow:0 0 0 5px rgba(212,175,97,.08)}
+.tl-time{font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:700;color:var(--gold2)}
+.tl-what{font-size:13px;color:#ddd2b8;letter-spacing:.04em}
+
+/* ================== MANZIL ================== */
+.venue{position:relative;border-radius:200px 200px 24px 24px;padding:80px 28px 40px;background:var(--ivory);color:var(--ink);box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.venue::before{content:"";position:absolute;inset:12px;border-radius:190px 190px 16px 16px;border:1px solid rgba(156,122,53,.45);pointer-events:none}
+.venue .pin{width:58px;height:58px;margin:0 auto 4px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;background:linear-gradient(135deg,var(--gold),var(--gold3));box-shadow:0 10px 24px rgba(156,122,53,.45);animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-6px)}}
+.venue h2{color:var(--gold3);margin-bottom:6px}
+.venue .addr{font-family:"Cormorant Garamond",serif;font-size:20px}
+.venue .when{margin-top:14px;display:inline-block;padding:8px 18px;border-radius:30px;background:rgba(156,122,53,.1);font-size:12px;letter-spacing:.15em;color:var(--gold3);font-weight:600}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:40px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;cursor:pointer;
+  border:1px solid var(--gold3);background:transparent;color:var(--gold3);font-family:inherit;font-weight:600;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(156,122,53,.25)}
+.btn.fill{background:linear-gradient(135deg,var(--gold),var(--gold3));color:#fff;border-color:transparent}
+.btn.light{border-color:var(--gold);color:var(--gold2)}
+
+/* ================== YAKUN ================== */
+.host{font-family:"Cormorant Garamond",serif;font-size:19px;color:#e9dcc0}
+.host-name{font-family:"Great Vibes",cursive;font-size:clamp(46px,12vw,60px);line-height:1.1;margin:10px 0 2px}
+.dua{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px;color:#e9dcc0;max-width:420px;margin:0 auto}
+footer{position:relative;z-index:2;padding:20px 20px 60px;text-align:center;font-size:10px;letter-spacing:.35em;color:#8fa79f}
+
+.bank{position:relative;width:min(340px,86vw);aspect-ratio:1.586;margin:0 auto;border-radius:18px;padding:22px 24px;text-align:left;overflow:hidden;
+  background:linear-gradient(135deg,#0f4b40,#062a24 55%,#3a2e14);border:1px solid rgba(243,220,156,.35);box-shadow:0 30px 60px rgba(0,0,0,.45);
+  display:flex;flex-direction:column;justify-content:space-between;color:var(--gold2)}
+.bank::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.12) 50%,transparent 65%);background-size:250% 100%;animation:shine 5s linear infinite}
+.bank-top{display:flex;justify-content:space-between;align-items:center;font-weight:600;letter-spacing:.25em;font-size:13px}
+.chip{width:42px;height:30px;border-radius:6px;background:linear-gradient(135deg,#f3dc9c,#9c7a35)}
+.bank-num{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:clamp(22px,6.4vw,28px);letter-spacing:.08em;color:#fff7dc}
+.bank-bottom{font-size:13px;letter-spacing:.12em}
+.bank-bottom small{display:block;font-size:8px;letter-spacing:.3em;color:#b8ab8d;margin-bottom:3px}
+#music{position:fixed;right:16px;bottom:16px;z-index:40;width:48px;height:48px;border-radius:50%;border:1px solid var(--gold);
+  background:rgba(6,42,36,.8);backdrop-filter:blur(6px);color:var(--gold2);cursor:pointer;display:none;align-items:center;justify-content:center;gap:3px}
+#music i{display:block;width:3px;height:6px;background:var(--gold2);border-radius:2px}
+#music.on i{animation:eq .9s ease-in-out infinite}
+#music.on i:nth-child(2){animation-delay:.2s}#music.on i:nth-child(3){animation-delay:.4s}#music.on i:nth-child(4){animation-delay:.1s}
+@keyframes eq{50%{height:18px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="locked">
+<canvas id="fx"></canvas>
+<div class="glow"></div>
+<div class="pattern"></div>
+
+<!-- ============ KONVERT ============ -->
+<div id="cover">
+  <div class="cover-top">
+    <div class="tiny">✦ Nikoh to‘yi taklifnomasi ✦</div>
+    <div class="to">Hurmatli mehmonimiz, Sizga maktub bor</div>
+  </div>
+  <div class="env">
+    <div class="env-back"></div>
+    <div class="letter">
+      <div class="l-names">Sardorbek<br>&amp; Elinura</div>
+      <div class="l-date">03 · 01 · 2027</div>
+    </div>
+    <div class="env-front"></div>
+    <div class="flap"></div>
+    <button class="seal" id="openBtn" aria-label="Taklifnomani ochish">S&amp;E</button>
+  </div>
+  <div class="hint">Muhrni bosing</div>
+</div>
+
+<button id="music" aria-label="Musiqani yoqish/o‘chirish"><i></i><i></i><i></i><i></i></button>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="orn" viewBox="0 0 190 24"><g fill="none" stroke="currentColor" stroke-width="1">
+      <path d="M0 12 H70"/><path d="M120 12 H190"/>
+      <path d="M70 12 C78 2 88 2 95 12 C102 2 112 2 120 12 C112 22 102 22 95 12 C88 22 78 22 70 12Z"/>
+      <circle cx="95" cy="12" r="2.5" fill="currentColor"/><circle cx="60" cy="12" r="1.5" fill="currentColor"/><circle cx="130" cy="12" r="1.5" fill="currentColor"/></g></symbol>
+    <symbol id="corner" viewBox="0 0 46 46"><g fill="none" stroke="currentColor" stroke-width="1.1">
+      <path d="M2 44 V14 Q2 2 14 2 H44"/><path d="M8 44 V18 Q8 8 18 8 H44"/>
+      <path d="M14 14 q6 -8 14 -2 q-8 6 -14 2Z" fill="currentColor" fill-opacity=".25"/><circle cx="14" cy="14" r="2" fill="currentColor"/></g></symbol>
+    <symbol id="heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.6.8-1.4 2.3-2.6 4.4-2.6 3.6 0 5.7 3.7 4.2 7.2C19.5 16.4 12 21 12 21z"/></symbol>
+  </defs>
+</svg>
+
+<main>
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="arch reveal">
+        <svg class="rings" viewBox="0 0 110 70" aria-hidden="true">
+          <circle cx="40" cy="42" r="24"/><circle cx="70" cy="42" r="24"/>
+          <path d="M62 14 l8 -9 l8 9 l-8 6 z"/>
+        </svg>
+        <div class="tiny">Bismillahir Rohmanir Rohiym</div>
+        <h1 class="names shimmer">Sardorbek</h1>
+        <span class="amp">va</span>
+        <h1 class="names shimmer">Elinura</h1>
+        <div class="hero-date">
+          <span class="side">Yanvar</span><span class="mid">03</span><span class="side">2027</span>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-ind" aria-hidden="true"></div>
+  </section>
+
+  <!-- ============ TAKLIF ============ -->
+  <section>
+    <div class="wrap">
+      <div class="paper reveal">
+        <svg class="corner tl"><use href="#corner"/></svg><svg class="corner tr"><use href="#corner"/></svg>
+        <svg class="corner bl"><use href="#corner"/></svg><svg class="corner br"><use href="#corner"/></svg>
+        <div class="tiny">Assalomu alaykum</div>
+        <h2>Aziz va qadrdon mehmonimiz!</h2>
+        <p>Alloh taoloning marhamati bilan farzandlarimiz <b>Sardorbek</b> va <b>Elinura</b>ning
+        hayotlarida yangi, baxtli sahifa ochilmoqda.</p>
+        <svg class="orn" style="color:#9c7a35"><use href="#orn"/></svg>
+        <p>Ushbu quvonchli kunda Sizni nikoh to‘yimizning aziz mehmoni bo‘lishga,
+        davramizni ishtirokingiz va ezgu duolaringiz bilan fayzli qilishga chin dildan taklif etamiz.</p>
+        <div class="sign">Sizni intizorlik bilan kutamiz!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SANA ============ -->
+  <section>
+    <div class="wrap">
+      <div class="tiny reveal">To‘y sanasi</div>
+      <h2 class="reveal d1">Sirli sanani oching</h2>
+      <div class="scratch reveal d2" id="scratch">
+        <div class="under">
+          <div class="sm">Yakshanba</div>
+          <div class="big">03.01.2027</div>
+          <div class="sm">soat 12:00 da</div>
+        </div>
+        <canvas></canvas>
+      </div>
+      <div class="scratch-hint reveal d3">☝ Barmog‘ingiz bilan tirnang</div>
+
+      <div class="cal-card reveal">
+        <div class="cal-title">Yanvar</div>
+        <div class="cal-year">2027</div>
+        <div class="cal" id="cal"></div>
+      </div>
+
+      <div class="tiny reveal" style="margin-top:46px">Baxtli kungacha</div>
+      <div class="timer reveal d1" id="timer"></div>
+    </div>
+  </section>
+
+  <!-- ============ DASTUR ============ -->
+  <section>
+    <div class="wrap">
+      <div class="tiny reveal">Kun tartibi</div>
+      <h2 class="reveal d1">To‘y dasturi</h2>
+      <div class="timeline">
+        <div class="tl-item reveal d1"><div class="tl-dot">🕛</div><div><div class="tl-time">12:00</div><div class="tl-what">Mehmonlarni kutib olish</div></div></div>
+        <div class="tl-item reveal d2"><div class="tl-dot">💍</div><div><div class="tl-time">Tantana</div><div class="tl-what">Kelin-kuyovni muborakbod etish</div></div></div>
+        <div class="tl-item reveal d3"><div class="tl-dot">🍽</div><div><div class="tl-time">Ziyofat</div><div class="tl-what">Dasturxon, kuy-qo‘shiq va duolar</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MANZIL ============ -->
+  <section>
+    <div class="wrap">
+      <div class="venue reveal">
+        <div class="pin">📍</div>
+        <div class="tiny" style="color:#9c7a35">To‘y manzili</div>
+        <h2>“Dunyo” to‘yxonasi</h2>
+        <div class="addr">Surxondaryo viloyati, Qiziriq tumani</div>
+        <div class="when">3-YANVAR 2027 · 12:00</div>
+        <div class="btns">
+          <a class="btn fill" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=37.6728022,67.2335182">Google xarita</a>
+          <a class="btn" target="_blank" rel="noopener" href="https://yandex.uz/maps/?pt=67.2335182,37.6728022&z=16&l=map">Yandex xarita</a>
+          <button class="btn" id="icsBtn">🗓 Kalendarga</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TO‘YONA ============ -->
+  <section>
+    <div class="wrap">
+      <div class="tiny reveal">🎁 To‘yona uchun</div>
+      <h2 class="reveal d1">Ezgu tilaklar bilan</h2>
+      <p class="dua reveal d1" style="margin-bottom:26px">To‘yona yo‘llamoqchi bo‘lgan aziz mehmonlarimiz uchun:</p>
+      <div class="bank reveal d2">
+        <div class="bank-top"><span>HUMO</span><span class="chip"></span></div>
+        <div class="bank-num" id="cardNum">9860 3501 4610 6496</div>
+        <div class="bank-bottom"><div><small>KARTA EGASI</small>NORBOYEV SARDORBEK</div></div>
+      </div>
+      <div class="btns reveal d3"><button class="btn light" id="copyBtn">⧉ Raqamdan nusxa olish</button></div>
+      <p class="scratch-hint reveal d3">Click, Payme yoki Uzum orqali o‘tkazishingiz mumkin</p>
+    </div>
+  </section>
+
+  <!-- ============ MEZBON ============ -->
+  <section>
+    <div class="wrap">
+      <p class="host reveal">Hurmat va ehtirom ila,</p>
+      <div class="host-name shimmer reveal d1">Qurbonov Safar</div>
+      <p class="host reveal d2">va oilasi</p>
+      <svg class="orn reveal d2" style="color:var(--gold)"><use href="#orn"/></svg>
+      <p class="dua reveal d3">Eng qimmatli sovg‘a — Sizning tashrifingiz va ezgu duolaringiz 🤲</p>
+      <div class="btns reveal d3"><button class="btn light" id="shareBtn">↗ Ulashish</button></div>
+    </div>
+  </section>
+  <footer>SARDORBEK ♥ ELINURA · 03.01.2027</footer>
+</main>
+
+<script>
+const WEDDING = new Date("2027-01-03T12:00:00+05:00"); // Toshkent vaqti
+
+/* ---------- Oltin zarrachalar fonida ---------- */
+const fx=document.getElementById("fx"),ctx=fx.getContext("2d");
+let W,H,parts=[],bursts=[];
+function size(){W=fx.width=innerWidth*devicePixelRatio;H=fx.height=innerHeight*devicePixelRatio}
+size();addEventListener("resize",size);
+for(let i=0;i<70;i++)parts.push({x:Math.random(),y:Math.random(),r:Math.random()*1.8+.4,s:Math.random()*.00025+.00008,a:Math.random()*Math.PI*2});
+function burst(x,y,n=60){for(let i=0;i<n;i++){const an=Math.random()*Math.PI*2,sp=Math.random()*6+2;
+  bursts.push({x:x*devicePixelRatio,y:y*devicePixelRatio,vx:Math.cos(an)*sp,vy:Math.sin(an)*sp-3,life:1,c:Math.random()<.3?"#c9776d":"#f3dc9c",r:Math.random()*3+1.5})}}
+(function loop(){
+  ctx.clearRect(0,0,W,H);
+  for(const p of parts){p.y-=p.s;p.a+=.02;if(p.y<-.02){p.y=1.02;p.x=Math.random()}
+    ctx.globalAlpha=.35+Math.sin(p.a)*.3;ctx.fillStyle="#f3dc9c";ctx.beginPath();
+    ctx.arc(p.x*W+Math.sin(p.a)*6,p.y*H,p.r*devicePixelRatio,0,7);ctx.fill()}
+  bursts=bursts.filter(b=>b.life>0);
+  for(const b of bursts){b.x+=b.vx;b.y+=b.vy;b.vy+=.15;b.life-=.012;ctx.globalAlpha=Math.max(0,b.life);ctx.fillStyle=b.c;
+    ctx.save();ctx.translate(b.x,b.y);ctx.rotate(b.life*8);ctx.fillRect(-b.r,-b.r/2,b.r*2,b.r);ctx.restore()}
+  ctx.globalAlpha=1;requestAnimationFrame(loop)})();
+
+/* ---------- Konvertni ochish ---------- */
+const cover=document.getElementById("cover"),musicBtn=document.getElementById("music");
+document.getElementById("openBtn").addEventListener("click",e=>{
+  const r=e.currentTarget.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,90);
+  cover.classList.add("open");startMusic();
+  setTimeout(()=>{cover.classList.add("gone");document.body.classList.remove("locked");musicBtn.style.display="flex";window.scrollTo(0,0)},2100);
+});
+
+/* ---------- Yumshoq kuy (fayl kerak emas) ---------- */
+let ac,playing=false,tId,step=0;
+const mel=[659.25,783.99,880,783.99,659.25,587.33,523.25,587.33,659.25,783.99,659.25,587.33,523.25,440,493.88,523.25];
+const bass=[130.81,174.61,196,130.81];
+function note(f,t,d,v,type="sine"){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.04);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.05)}
+function startMusic(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();playing=true;musicBtn.classList.add("on");
+  const play=()=>{if(!playing)return;const t=ac.currentTime;note(mel[step%16],t,1.6,.05,"triangle");note(mel[step%16]*2,t,.8,.012);
+    if(step%4===0)note(bass[(step/4)%4],t,2.6,.045);step++};play();tId=setInterval(play,480)}catch(e){}}
+musicBtn.addEventListener("click",()=>{if(playing){playing=false;clearInterval(tId);musicBtn.classList.remove("on")}else startMusic()});
+
+/* ---------- Tirnab ochiladigan sana ---------- */
+(function(){
+  const box=document.getElementById("scratch"),cv=box.querySelector("canvas"),c=cv.getContext("2d");
+  function init(){const r=box.getBoundingClientRect();cv.width=r.width*2;cv.height=r.height*2;
+    const g=c.createLinearGradient(0,0,cv.width,cv.height);g.addColorStop(0,"#9c7a35");g.addColorStop(.45,"#f3dc9c");g.addColorStop(.55,"#e6c77d");g.addColorStop(1,"#9c7a35");
+    c.fillStyle=g;c.fillRect(0,0,cv.width,cv.height);
+    c.fillStyle="rgba(6,42,36,.75)";c.font="600 30px Montserrat";c.textAlign="center";c.fillText("✦  TIRNANG  ✦",cv.width/2,cv.height/2+10);
+    c.globalCompositeOperation="destination-out"}
+  init();let down=false,last=0;
+  const pos=e=>{const r=cv.getBoundingClientRect(),p=e.touches?e.touches[0]:e;return[(p.clientX-r.left)*2,(p.clientY-r.top)*2]};
+  const scr=e=>{if(!down||box.classList.contains("done"))return;e.preventDefault();const[x,y]=pos(e);c.beginPath();c.arc(x,y,34,0,7);c.fill();
+    if(Date.now()-last>250){last=Date.now();const d=c.getImageData(0,0,cv.width,cv.height).data;let n=0;for(let i=3;i<d.length;i+=64)if(d[i]===0)n++;
+      if(n/(d.length/64)>.5){box.classList.add("done");const r=box.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,120)}}};
+  ["mousedown","touchstart"].forEach(ev=>cv.addEventListener(ev,e=>{down=true;scr(e)},{passive:false}));
+  ["mousemove","touchmove"].forEach(ev=>cv.addEventListener(ev,scr,{passive:false}));
+  ["mouseup","mouseleave","touchend"].forEach(ev=>cv.addEventListener(ev,()=>down=false));
+})();
+
+/* ---------- Kalendar ---------- */
+const cal=document.getElementById("cal");
+["Du","Se","Ch","Pa","Ju","Sh","Ya"].forEach(d=>cal.insertAdjacentHTML("beforeend",`<div class="dn">${d}</div>`));
+const first=(new Date(2027,0,1).getDay()+6)%7;
+for(let i=0;i<first;i++)cal.insertAdjacentHTML("beforeend","<div></div>");
+for(let d=1;d<=31;d++)cal.insertAdjacentHTML("beforeend",d===3?`<div class="on"><svg><use href="#heart"/></svg><span>3</span></div>`:`<div>${d}</div>`);
+
+/* ---------- Flip taymer ---------- */
+const units=[["d","KUN"],["h","SOAT"],["m","DAQIQA"],["s","SONIYA"]],timer=document.getElementById("timer"),prev={};
+units.forEach(([k,l])=>timer.insertAdjacentHTML("beforeend",`<div class="flip"><div class="face" id="f${k}">00</div><small>${l}</small></div>`));
+const pad=n=>String(n).padStart(2,"0");
+function tick(){let ms=Math.max(0,WEDDING-new Date());const v={d:Math.floor(ms/864e5)};ms%=864e5;v.h=Math.floor(ms/36e5);ms%=36e5;v.m=Math.floor(ms/6e4);v.s=Math.floor(ms%6e4/1e3);
+  for(const k in v){const el=document.getElementById("f"+k),t=k==="d"?String(v[k]):pad(v[k]);
+    if(prev[k]!==t){prev[k]=t;el.classList.remove("tick");void el.offsetWidth;el.classList.add("tick");setTimeout(()=>el.textContent=t,200)}}}
+tick();setInterval(tick,1000);
+
+/* ---------- Kalendarga qo‘shish ---------- */
+document.getElementById("icsBtn").addEventListener("click",()=>{
+  const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Taklifnoma//UZ","BEGIN:VEVENT","UID:sardorbek-elinura-20270103@taklifnoma","DTSTAMP:20261217T000000Z",
+    "DTSTART:20270103T070000Z","DTEND:20270103T120000Z","SUMMARY:Sardorbek & Elinura — Nikoh to'yi",
+    "LOCATION:\"Dunyo\" to'yxonasi\\, Qiziriq tumani\\, Surxondaryo","DESCRIPTION:Hurmat bilan\\, Qurbonov Safar va oilasi",
+    "BEGIN:VALARM","TRIGGER:-P1D","ACTION:DISPLAY","DESCRIPTION:Ertaga to'y!","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));a.download="sardorbek-elinura-toy.ics";a.click()});
+
+/* ---------- Ulashish ---------- */
+document.getElementById("shareBtn").addEventListener("click",async()=>{
+  const text="Sardorbek & Elinura — to‘yga taklifnoma. 3-yanvar 2027, soat 12:00, “Dunyo” to‘yxonasi";
+  if(navigator.share){try{await navigator.share({title:"To‘yga taklifnoma",text,url:location.href})}catch(e){}}
+  else window.open("https://t.me/share/url?url="+encodeURIComponent(location.href)+"&text="+encodeURIComponent(text),"_blank")});
+
+/* ---------- Karta raqamidan nusxa ---------- */
+document.getElementById("copyBtn").addEventListener("click",async e=>{
+  const b=e.currentTarget;try{await navigator.clipboard.writeText("9860350146106496");b.textContent="✓ Nusxa olindi";
+  setTimeout(()=>b.textContent="⧉ Raqamdan nusxa olish",2000)}catch(_){}});
+
+/* ---------- Paydo bo‘lish ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.18});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
