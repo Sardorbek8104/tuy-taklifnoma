@@ -391,16 +391,54 @@ function openEnv(){if(opened)return;opened=true;
   setTimeout(()=>{cover.classList.add("gone");document.body.classList.remove("locked");musicBtn.style.display="flex";window.scrollTo(0,0)},2100);
 }
 
-/* ---------- Yumshoq kuy (fayl kerak emas) ---------- */
-let ac,playing=false,tId,step=0;
-const mel=[659.25,783.99,880,783.99,659.25,587.33,523.25,587.33,659.25,783.99,659.25,587.33,523.25,440,493.88,523.25];
-const bass=[130.81,174.61,196,130.81];
-function note(f,t,d,v,type="sine"){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;
-  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.04);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.05)}
-function startMusic(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();playing=true;musicBtn.classList.add("on");
-  const play=()=>{if(!playing)return;const t=ac.currentTime;note(mel[step%16],t,1.6,.05,"triangle");note(mel[step%16]*2,t,.8,.012);
-    if(step%4===0)note(bass[(step/4)%4],t,2.6,.045);step++};play();tId=setInterval(play,480)}catch(e){}}
-musicBtn.addEventListener("click",()=>{if(playing){playing=false;clearInterval(tId);musicBtn.classList.remove("on")}else startMusic()});
+/* ---------- Musiqa: iliq pianino vals (brauzerda sintez qilinadi, fayl kerak emas) ---------- */
+let ac,master,rev,playing=false,started=false,nextBar=0,barIdx=0,schedId;
+const BEAT=.62,BAR=BEAT*3;                       // 3/4 vals, sekin va yumshoq
+const mf=m=>440*Math.pow(2,(m-69)/12);
+// Akkordlar: C – Am – F – G – C – Am – Dm – G (bas, arpedjio notalari)
+const CH=[[36,[55,60,64]],[33,[52,57,60]],[29,[53,57,60]],[31,[50,55,59]],[36,[55,60,64]],[33,[52,57,64]],[26,[50,53,57]],[31,[50,55,62]]];
+// Kuy: [boshlanish (zarb), nota, davomiylik]
+const MEL=[
+  [[0,76,2],[2,74,1]],          [[0,72,2],[2,71,1]],
+  [[0,69,1.5],[1.5,72,.5],[2,77,1]], [[0,76,2],[2,74,1]],
+  [[0,72,1],[1,74,1],[2,76,1]], [[0,79,2],[2,76,1]],
+  [[0,77,1],[1,76,1],[2,74,1]], [[0,71,2],[2,74,1]]];
+// Ikkinchi aylanishda kuy bir oktava pastda, mayinroq — takror zerikarli bo'lmasin
+function impulse(sec){const len=ac.sampleRate*sec,b=ac.createBuffer(2,len,ac.sampleRate);
+  for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}return b}
+function piano(m,t,dur,vel){
+  const f=mf(m),g=ac.createGain(),lp=ac.createBiquadFilter();
+  lp.type="lowpass";lp.frequency.value=Math.min(5200,f*6);lp.Q.value=.3;
+  [[1,1],[2,.35],[3,.12],[4,.05]].forEach(([h,a],i)=>{const o=ac.createOscillator();o.type=i?"sine":"triangle";
+    o.frequency.value=f*h;o.detune.value=(Math.random()-.5)*4;const og=ac.createGain();og.gain.value=a;o.connect(og).connect(lp);o.start(t);o.stop(t+dur+2.2)});
+  const tail=Math.max(1.4,dur*1.2);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vel,t+.008);
+  g.gain.exponentialRampToValueAtTime(vel*.35,t+.35);g.gain.exponentialRampToValueAtTime(.0001,t+tail+.8);
+  lp.connect(g);g.connect(master);g.connect(rev)}
+function padChord(ms,t){ms.forEach(m=>{const o=ac.createOscillator(),g=ac.createGain();o.type="sine";o.frequency.value=mf(m);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.018,t+.9);g.gain.linearRampToValueAtTime(0,t+BAR+.4);
+  o.connect(g);g.connect(rev);g.connect(master);o.start(t);o.stop(t+BAR+.5)})}
+function scheduleBar(t){
+  const i=barIdx%8,round=Math.floor(barIdx/8)%2,[bass,arp]=CH[i];
+  piano(bass,t,BAR,.10);piano(bass+12,t,BAR,.035);
+  piano(arp[0],t+BEAT,BEAT,.045);piano(arp[1],t+BEAT*1.5,BEAT,.04);piano(arp[2],t+BEAT*2,BEAT,.045);
+  padChord(arp,t);
+  MEL[i].forEach(([s,m,d])=>piano(round?m-12:m,t+s*BEAT+(Math.random()*.012),d*BEAT,round?.06:.075));
+  if(i===7&&round)piano(84,t+BEAT*2.5,BEAT,.025);          // aylanish oxirida nozik qo'ng'iroqcha
+  barIdx++}
+function scheduler(){while(nextBar<ac.currentTime+1.2){scheduleBar(nextBar);nextBar+=BAR}}
+function startMusic(){try{
+  if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();
+    master=ac.createGain();master.gain.value=0;master.connect(ac.destination);
+    rev=ac.createConvolver();rev.buffer=impulse(3.2);const rg=ac.createGain();rg.gain.value=.55;rev.connect(rg).connect(ac.destination)}
+  ac.resume();
+  if(!started){started=true;nextBar=ac.currentTime+.15}
+  master.gain.cancelScheduledValues(ac.currentTime);master.gain.setTargetAtTime(.9,ac.currentTime,.8);
+  playing=true;musicBtn.classList.add("on");clearInterval(schedId);schedId=setInterval(scheduler,200);scheduler()}catch(e){}}
+function stopMusic(){playing=false;musicBtn.classList.remove("on");master.gain.setTargetAtTime(0,ac.currentTime,.25);
+  setTimeout(()=>{if(!playing){clearInterval(schedId);ac.suspend()}},900)}
+musicBtn.addEventListener("click",()=>playing?stopMusic():startMusic());
+document.addEventListener("visibilitychange",()=>{if(!ac)return;if(document.hidden)ac.suspend();else if(playing)ac.resume()});
 
 /* ---------- Tirnab ochiladigan sana ---------- */
 (function(){
